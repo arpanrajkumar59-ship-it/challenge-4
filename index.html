@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Copilot AI - FIFA World Cup 2026</title>
+  <meta name="description" content="AI-driven Volunteer Operations Dashboard for Crowd Management, Safety, and Accessible Services at FIFA World Cup 2026.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PAGE LOAD ANIMATION MASK -->
+  <div id="page-loader-mask" class="page-loader-mask">
+    <div class="loader-logo-ring"></div>
+    <div class="loader-brand-name">FIFA WORLD CUP 2026</div>
+    <div style="color: var(--text-secondary); font-size: 0.9rem; font-family: var(--font-display);">Initializing Copilot Systems...</div>
+  </div>
+
+  <!-- AMBIENT DESIGN BACKGROUND EFFECTS -->
+  <div class="ambient-glow">
+    <div class="glow-circle glow-circle-1"></div>
+    <div class="glow-circle glow-circle-2"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <!-- APP LAYOUT WRAPPER -->
+  <div class="app-container">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-top-section">
+        <div class="brand-section">
+          <!-- FIFA Style Operations Icon -->
+          <svg class="brand-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0891b2" />
+                <stop offset="100%" stop-color="#6366f1" />
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad)" stroke-width="8" />
+            <polygon points="50,15 80,45 65,80 35,80 20,45" fill="none" stroke="url(#logo-grad)" stroke-width="4" />
+            <circle cx="50" cy="50" r="10" fill="url(#logo-grad)" />
+          </svg>
+          <div class="brand-name">COPILOT AI</div>
+        </div>
+
+        <nav>
+          <ul class="nav-menu">
+            <li class="nav-item active" data-target="home-view" id="nav-home">
+              <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              <span class="lang-txt" data-key="nav_home">Home</span>
+            </li>
+            <li class="nav-item" data-target="gates-view" id="nav-gates">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+              <span class="lang-txt" data-key="nav_gates">Gates & Predictions</span>
+            </li>
+            <li class="nav-item" data-target="ai-view" id="nav-ai">
+              <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+              <span class="lang-txt" data-key="nav_ai">AI Assistant</span>
+            </li>
+            <li class="nav-item" data-target="emergency-view" id="nav-emergency">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span class="lang-txt" data-key="nav_emergency">Emergency & Access</span>
+            </li>
+            <li class="nav-item" data-target="reports-view" id="nav-reports">
+              <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="lang-txt" data-key="nav_reports">Reports & Analytics</span>
+            </li>
+            <li class="nav-item" data-target="settings-view" id="nav-settings">
+              <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+              <span class="lang-txt" data-key="nav_settings">Settings & About</span>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- VOLUNTEER AVATAR BADGE -->
+      <div class="user-badge">
+        <div class="avatar-row">
+          <div class="avatar-wrapper" id="badge-upload-trigger" title="Click to Upload Photo">
+            <div class="avatar-inner" id="sidebar-avatar">JD</div>
+          </div>
+          <div class="user-info">
+            <div class="user-name" id="sidebar-name">John Doe</div>
+            <div class="user-role" id="sidebar-role">Operations Lead</div>
+          </div>
+        </div>
+        <button class="qr-trigger-btn" id="open-qr-btn">🎫 VIEW VOLUNTEER QR ID</button>
+      </div>
+    </aside>
+
+    <!-- MAIN INTERACTIVE DISPLAY PORT -->
+    <main class="main-content">
+      
+      <!-- TOP OPERATIONS HEADER -->
+      <header class="top-header">
+        <div class="header-info-group">
+          <div class="stadium-title-row">
+            <h1 class="stadium-name-txt" id="header-stadium-name">MetLife Stadium</h1>
+            <span class="match-subtitle" id="header-match-details">Group Stage - Match 14</span>
+          </div>
+
+          <!-- Scoreboard widget -->
+          <div class="scoreboard-badge">
+            <span class="score-team">USA</span>
+            <span class="score-digits" id="scoreboard-live-digits">2 - 1</span>
+            <span class="score-team">ENG</span>
+            <span class="score-timer" id="scoreboard-live-minute">64'</span>
+          </div>
+        </div>
+        
+        <div class="header-actions">
+          <!-- Real-Time Clock -->
+          <div class="quick-clock" id="live-clock">17:27:50</div>
+
+          <!-- Notification Bell -->
+          <button class="header-btn" id="bell-alerts-btn" aria-label="View Alerts">
+            <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1-1.5-1s-1.5.17-1.5 1v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+            <span class="badge-dot" id="header-alert-dot"></span>
+          </button>
+
+          <!-- Header Theme Select Picker -->
+          <div class="lang-selector-wrapper">
+            <select class="lang-select-custom" id="theme-picker" style="min-width: 145px;">
+              <option value="light">☀️ Bright Mint (Default)</option>
+              <option value="red-light">💗 Light Crimson</option>
+              <option value="blue-light">🐳 Light Blue</option>
+              <option value="green-light">🌱 Light Green</option>
+              <option value="queer-light">🌈 Light Pride</option>
+              <option value="dark">🎨 Dark Glass</option>
+            </select>
+          </div>
+
+          <!-- Multilingual Selector -->
+          <div class="lang-selector-wrapper">
+            <select class="lang-select-custom" id="lang-picker">
+              <option value="en">English (EN)</option>
+              <option value="es">Español (ES)</option>
+              <option value="hi">हिन्दी (HI)</option>
+              <option value="fr">Français (FR)</option>
+              <option value="pt">Português (PT)</option>
+              <option value="ar">العربية (AR)</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- ====================================================================
+           1. BEAUTIFUL HOME VIEW (ACTIVE BY DEFAULT)
+           ==================================================================== -->
+      <section id="home-view" class="dashboard-section active">
+        <!-- Live Ticker Info Bar -->
+        <div class="ticker-container">
+          <div class="ticker-label">
+            <span class="lang-txt" data-key="ticker_title">Live Operations Feed</span>
+          </div>
+          <div class="ticker-content">
+            <div class="ticker-track" id="live-news-track">
+              <span>Match kick-off on schedule.</span>
+              <span>All volunteer checkpoints initialized.</span>
+              <span>Gate B showing higher crowd flow. Copilot monitoring active.</span>
+              <span>Accessible shuttle running from Lot C.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- High-level KPI grid -->
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <div class="kpi-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label lang-txt" data-key="kpi_visitors">Today's Visitors</span>
+              <span class="kpi-val counter-effect" id="kpi-visitors-num" data-target="72412">0</span>
+            </div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label lang-txt" data-key="kpi_crowd_pct">Crowd %</span>
+              <span class="kpi-val" id="kpi-crowd-pct-txt">68%</span>
+            </div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label lang-txt" data-key="kpi_volunteers">Volunteers Online</span>
+              <span class="kpi-val counter-effect" id="kpi-volunteers-num" data-target="184">0</span>
+            </div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label lang-txt" data-key="kpi_ai_status">AI Status</span>
+              <span class="status-badge status-ok" id="kpi-ai-status-badge">Optimal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content split widgets -->
+        <div class="home-widgets-container">
+          <!-- Gate Monitor Summary -->
+          <div class="glass-card">
+            <h2 class="widget-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span class="lang-txt" data-key="widget_gates">Live Entrance Gates Overview</span>
+            </h2>
+            <div class="gate-overview-list" id="home-gates-summary-container">
+              <!-- Dynamically populated rows -->
+            </div>
+          </div>
+
+          <!-- Sidebar panels for Weather & Tournament Schedule -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            
+            <!-- Weather widget -->
+            <div class="glass-card">
+              <h3 class="widget-title" style="font-size: 1rem; margin-bottom: 0.75rem;">
+                ⛅ <span class="lang-txt" data-key="weather_title">Stadium Live Weather</span>
+              </h3>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-size: 2.2rem; font-family: var(--font-display); font-weight: 800;" id="weather-temp">28°C</span>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary);" id="weather-cond">Condition: Sunny</div>
+                </div>
+                <div style="font-size: 0.8rem; text-align: right; line-height: 1.4;">
+                  <div>Humidity: <strong id="weather-humidity">62%</strong></div>
+                  <div>Wind: <strong id="weather-wind">12 km/h</strong></div>
+                  <div style="color: var(--color-success); font-weight: bold;">Advisory: Safe</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Schedule widget -->
+            <div class="glass-card">
+              <h3 class="widget-title" style="font-size: 1rem; margin-bottom: 0.75rem;">
+                📅 <span class="lang-txt" data-key="schedule_title">Tournament Schedule</span>
+              </h3>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem;" id="stadium-schedule-list">
+                <!-- Dynamically populated upcoming games list -->
+              </div>
+            </div>
+
+            <!-- Action panel -->
+            <div class="glass-card">
+              <h2 class="widget-title" style="font-size: 1rem; margin-bottom: 0.75rem;">
+                ⚡ <span class="lang-txt" data-key="widget_actions">Quick Actions</span>
+              </h2>
+              <div class="action-grid">
+                <button class="action-btn-custom emergency-trigger-btn" id="quick-btn-emergency">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                  <span class="lang-txt" data-key="btn_trigger_emergency">Emergency</span>
+                </button>
+                <button class="action-btn-custom" id="quick-btn-copilot">
+                  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                  <span class="lang-txt" data-key="btn_consult_ai">Ask AI</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. CROWD MONITORING & PREDICTION VIEW
+           ==================================================================== -->
+      <section id="gates-view" class="dashboard-section">
+        <h2 class="widget-title" style="font-size: 1.5rem; margin-bottom: 2rem;">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+          <span class="lang-txt" data-key="gates_view_title">Stadium Entrance Gates & Live Prediction Model</span>
+        </h2>
+
+        <!-- Interactive Heatmap Stadium Layout -->
+        <div class="stadium-heatmap-container">
+          
+          <div class="stadium-vector-card">
+            <!-- Stadium blueprint SVG -->
+            <svg class="stadium-svg-mesh" viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer boundary wall -->
+              <ellipse cx="250" cy="175" rx="220" ry="150" fill="none" stroke="var(--glass-border-active)" stroke-width="4" />
+              <!-- Concourse ring -->
+              <ellipse cx="250" cy="175" rx="170" ry="110" fill="none" stroke="var(--glass-border)" stroke-width="20" />
+              <!-- Stand Seating Deck -->
+              <ellipse cx="250" cy="175" rx="140" ry="85" fill="none" stroke="rgba(138, 43, 226, 0.15)" stroke-width="15" />
+              
+              <!-- Center Soccer Pitch -->
+              <rect x="180" y="125" width="140" height="100" rx="6" class="stadium-core-pitch" />
+              <!-- Midline -->
+              <line x1="250" y1="125" x2="250" y2="225" stroke="rgba(255,255,255,0.6)" stroke-width="2" />
+              <circle cx="250" cy="175" r="18" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" />
+
+              <!-- Entrance Gates Heatmap Paths -->
+              <!-- Gate A (North) -->
+              <path id="svg-gate-Gate-A" d="M 210, 25 L 290, 25" class="stadium-gate-path" />
+              <!-- Gate B (East) -->
+              <path id="svg-gate-Gate-B" d="M 475, 135 L 475, 215" class="stadium-gate-path" />
+              <!-- Gate C (South) -->
+              <path id="svg-gate-Gate-C" d="M 210, 325 L 290, 325" class="stadium-gate-path" />
+              <!-- Gate D (West) -->
+              <path id="svg-gate-Gate-D" d="M 25, 135 L 25, 215" class="stadium-gate-path" />
+              <!-- Gate E (VIP / Accessible) -->
+              <path id="svg-gate-Gate-E" d="M 370, 70 L 420, 110" class="stadium-gate-path" />
+
+              <!-- Pulsing indicator nodes -->
+              <!-- Gate A dot -->
+              <circle id="svg-node-Gate-A" cx="250" cy="25" r="10" class="stadium-node-indicator pulse-strobe-low" />
+              <!-- Gate B dot -->
+              <circle id="svg-node-Gate-B" cx="475" cy="175" r="10" class="stadium-node-indicator pulse-strobe-high" />
+              <!-- Gate C dot -->
+              <circle id="svg-node-Gate-C" cx="250" cy="325" r="10" class="stadium-node-indicator pulse-strobe-low" />
+              <!-- Gate D dot -->
+              <circle id="svg-node-Gate-D" cx="25" cy="175" r="10" class="stadium-node-indicator pulse-strobe-low" />
+              <!-- Gate E dot -->
+              <circle id="svg-node-Gate-E" cx="395" cy="90" r="10" class="stadium-node-indicator pulse-strobe-med" />
+
+              <!-- Labels -->
+              <text x="250" y="48" fill="var(--text-primary)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">GATE A</text>
+              <text x="430" y="180" fill="var(--text-primary)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="end">GATE B</text>
+              <text x="250" y="310" fill="var(--text-primary)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">GATE C</text>
+              <text x="70" y="180" fill="var(--text-primary)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="start">GATE D</text>
+              <text x="365" y="115" fill="var(--text-primary)" font-family="var(--font-display)" font-size="11" font-weight="700" text-anchor="end">GATE E (VIP)</text>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="font-family: var(--font-display); font-weight: 800; font-size: 1.3rem;">Interactive Stadium Map</div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+              The vector layout maps the current sensor data to highlight crowd densities. Pulsing nodes illustrate bottlenecks.
+            </p>
+            <div style="font-size: 0.85rem; line-height: 1.4; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+              🎨 <strong>Heatmap Legend:</strong><br>
+              🟢 Green node: Low density / Safe (<70%)<br>
+              🟡 Yellow node: Heavy flow / Warning (70% - 89%)<br>
+              🔴 Red node: Congested / High Alert (>=90%)<br>
+              <br>
+              <em>*Clicking a gate on the map or in the list will focus that entrance card below.</em>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive Gates Grid -->
+        <div class="gates-layout-grid" id="gates-display-container">
+          <!-- Gate Detail Cards generated dynamically by JavaScript -->
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. AI VOLUNTEER ASSISTANT (CHATBOT)
+           ==================================================================== -->
+      <section id="ai-view" class="dashboard-section">
+        <h2 class="widget-title" style="font-size: 1.5rem; margin-bottom: 2rem;">
+          <svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7l-2 3v1h8v-1l-2-3h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-9 12.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-5.5H9V7h6v2z"/></svg>
+          <span class="lang-txt" data-key="ai_view_title">Volunteer AI Copilot Assistant</span>
+        </h2>
+
+        <div class="glass-card ai-assistant-wrapper">
+          <!-- Chat Panel -->
+          <div class="chat-container">
+            <div class="chat-history" id="chat-history-box">
+              
+              <!-- Initial AI Greeting Bubble -->
+              <div class="chat-bubble copilot-ai">
+                <div class="chat-ai-response">
+                  <div class="ai-resp-header lang-txt" data-key="ai_welcome_title">AI Operations Copilot Initialized</div>
+                  <div class="ai-resp-val lang-txt" data-key="ai_welcome_body">Welcome, Officer. I monitor MetLife Stadium sensors, gate counts, and accessibility routes. How can I assist you with operations today?</div>
+                  <div class="ai-resp-grid" style="margin-top: 0.5rem;">
+                    <span class="ai-resp-lbl lang-txt" data-key="ai_model_lbl">Model:</span>
+                    <span class="ai-resp-val">Gemini-Operations-Reasoning-v2.6</span>
+                    
+                    <span class="ai-resp-lbl lang-txt" data-key="ai_system_lbl">Context:</span>
+                    <span class="ai-resp-val">Active gate simulation + FIFA 2026 guidelines</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Chat Inputs -->
+            <form class="chat-input-bar" id="chat-submit-form" onsubmit="event.preventDefault();">
+              <input type="text" class="chat-input-element" id="chat-user-input" placeholder="Type instructions or report an incident (e.g. 'Too much crowd near Gate B'...)" autocomplete="off">
+              <button type="submit" class="send-btn-custom" id="chat-send-btn" aria-label="Send Message">
+                <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Chat suggestion panel -->
+          <div class="chat-suggestions-sidebar">
+            <div class="suggestion-header-lbl lang-txt" data-key="ai_suggestions_lbl">Suggested Queries</div>
+            <button class="suggestion-chip" data-query="There is too much crowd near Gate B.">
+              "Too much crowd near Gate B."
+            </button>
+            <button class="suggestion-chip" data-query="Recommend route adjustments for Gate A.">
+              "Route adjustments Gate A."
+            </button>
+            <button class="suggestion-chip" data-query="Provide status for accessible gate routes.">
+              "Accessible gate status."
+            </button>
+            <button class="suggestion-chip" data-query="Gate D waiting times exceed limit.">
+              "Gate D wait times issue."
+            </button>
+            <button class="suggestion-chip" data-query="Medical emergency reported near Gate C.">
+              "Emergency near Gate C."
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. EMERGENCY & ACCESSIBILITY ASSISTANT (WITH MAP DIRECTIONS)
+           ==================================================================== -->
+      <section id="emergency-view" class="dashboard-section">
+        <h2 class="widget-title" style="font-size: 1.5rem; margin-bottom: 2rem;">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <span class="lang-txt" data-key="emergency_view_title">Safety Console & Accessibility Assistant</span>
+        </h2>
+
+        <!-- Emergency Layout Split -->
+        <div class="emergency-layout-grid">
+          <!-- Emergency Button Panel -->
+          <div class="glass-card emergency-console">
+            <div>
+              <h3 class="widget-title" style="color: var(--color-danger);">
+                <svg viewBox="0 0 24 24" style="fill: var(--color-danger);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span class="lang-txt" data-key="emerg_trigger_title">Operations Emergency Center</span>
+              </h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;" class="lang-txt" data-key="emerg_trigger_body">
+                Press the emergency button to immediately activate safety protocols. The system will automatically calculate optimal evacuation paths, pinpoint medical units, and notify emergency response personnel.
+              </p>
+            </div>
+
+            <div class="emergency-big-btn-wrap">
+              <button class="btn-emergency-main" id="btn-trigger-panic">
+                <span class="lang-txt" data-key="emerg_btn_lbl">PANIC ALARM</span>
+              </button>
+            </div>
+
+            <!-- Dynamic Emergency Output Box -->
+            <div class="emergency-info-panel" id="emerg-response-panel" style="display: none;">
+              <div class="emergency-alert-block">
+                <span class="emergency-title-lbl" id="emerg-resp-priority">CRITICAL LEVEL RED</span>
+                <div class="emergency-desc-lbl">
+                  <strong><span class="lang-txt" data-key="emerg_resp_risk">Risk Level:</span></strong> <span id="emerg-resp-risk">Extreme Crowd Congestion / Fire Hazard Alert</span><br>
+                  <strong><span class="lang-txt" data-key="emerg_resp_action">Actions:</span></strong> <span id="emerg-resp-action">Evacuate immediately using emergency exits C and D. Stop new gate entries.</span><br>
+                  <strong><span class="lang-txt" data-key="emerg_resp_med">Medical Center:</span></strong> <span id="emerg-resp-med">Plaza First Aid (Gate C)</span><br>
+                  <strong><span class="lang-txt" data-key="emerg_resp_route">Evacuation Path:</span></strong> <span id="emerg-resp-route">Exit corridors -> South Plaza Field</span><br>
+                  <strong><span class="lang-txt" data-key="emerg_resp_reason">Reasoning:</span></strong> <span id="emerg-resp-reason">Sensor logs indicate a high concentration of heat/smoke or critical density over 95% at the targeted zone.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Directory -->
+            <div style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+              <h4 class="lang-txt" data-key="emerg_contacts_lbl" style="font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--text-secondary);">Emergency Contacts</h4>
+              <div style="font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                <div>📞 Security Dispatch: <strong>+1-201-555-9111</strong></div>
+                <div>📞 Paramedic HQ: <strong>+1-201-555-9222</strong></div>
+                <div>📞 Police Liaison: <strong>+1-201-555-9333</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Routing Hub -->
+          <div class="glass-card accessibility-hub">
+            <h3 class="widget-title">
+              <svg viewBox="0 0 24 24" style="fill: var(--accent-cyan);"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>
+              <span class="lang-txt" data-key="access_hub_title">Spectator Accessibility Navigator</span>
+            </h3>
+            
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" class="lang-txt" data-key="access_hub_body">
+              Filter specialized routes and find accessible resources based on spectator profiles.
+            </p>
+
+            <!-- Quick Profile Filters -->
+            <div class="accessibility-filter-bar">
+              <button class="access-filter-chip active" data-profile="wheelchair">
+                ♿ <span class="lang-txt" data-key="profile_wheelchair">Wheelchair</span>
+              </button>
+              <button class="access-filter-chip" data-profile="senior">
+                👴 <span class="lang-txt" data-key="profile_senior">Seniors</span>
+              </button>
+              <button class="access-filter-chip" data-profile="blind">
+                🕶️ <span class="lang-txt" data-key="profile_blind">Blind</span>
+              </button>
+              <button class="access-filter-chip" data-profile="families">
+                👪 <span class="lang-txt" data-key="profile_families">Families</span>
+              </button>
+            </div>
+
+            <!-- Route display container -->
+            <div class="access-route-visualizer">
+              <div style="font-weight: 700; font-family: var(--font-display); color: var(--accent-cyan);" id="access-profile-title">Wheelchair Accessibility route</div>
+              
+              <div class="route-step-list" id="access-steps-list">
+                <!-- Dynamically Populated by script.js -->
+              </div>
+            </div>
+
+            <!-- Points of Interest Grid -->
+            <div>
+              <h4 class="lang-txt" data-key="access_pois_lbl" style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.75rem;">Nearest Accessible Facilities</h4>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;" id="access-poi-container">
+                <!-- Populated dynamic POIs -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Maps direction router simulation -->
+        <div class="glass-card" style="margin-top: 1.5rem;">
+          <h3 class="widget-title">
+            🗺️ <span class="lang-txt" data-key="maps_router_title">Google Maps Transit Router</span>
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.4;">
+            Directions to MetLife Stadium: <strong>1 MetLife Stadium Dr, East Rutherford, NJ 07073</strong>. Select travel modes to inspect route layouts.
+          </p>
+
+          <div class="map-router-card">
+            <!-- Draw roads and lines inside Canvas -->
+            <div class="map-canvas-container">
+              <canvas id="maps-renderer-canvas" class="map-canvas-element"></canvas>
+              <div id="map-element" style="width: 100%; height: 100%; display: none; border-radius: 16px;"></div>
+            </div>
+            
+            <div class="map-controls-panel">
+              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <button class="map-route-btn active" data-route="transit">
+                  🚇 <strong>Transit Train Route</strong> (MetLife Station Express)
+                </button>
+                <button class="map-route-btn" data-route="walking">
+                  🚶 <strong>Pedestrian Walkway Path</strong> (From Parking Lot B/C)
+                </button>
+                <button class="map-route-btn" data-route="highway">
+                  🚗 <strong>Highway Highway Route</strong> (NJ Turnpike Exit 16W)
+                </button>
+                <button class="map-route-btn" data-route="shuttle">
+                  🚌 <strong>Express Shuttle Lane</strong> (From Hotel Terminals)
+                </button>
+              </div>
+
+              <div style="background: rgba(255,255,255,0.02); padding: 0.85rem; border-radius: 10px; border: 1px solid var(--glass-border); font-size: 0.8rem;">
+                📍 <strong>Active Path Details:</strong><br>
+                <span id="map-route-details-txt">Transit Route active. Current ETA: 12 minutes. Traffic load: Low.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. REPORTS, DATA LOADS & STATS VIEW
+           ==================================================================== -->
+      <section id="reports-view" class="dashboard-section">
+        <h2 class="widget-title" style="font-size: 1.5rem; margin-bottom: 2rem;">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+          <span class="lang-txt" data-key="reports_view_title">Incident Logging, Data uploads & Analytics</span>
+        </h2>
+
+        <div class="reporting-layout-grid">
+          <!-- Log Incident Form -->
+          <div class="glass-card">
+            <h3 class="widget-title">
+              <svg viewBox="0 0 24 24"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6z"/></svg>
+              <span class="lang-txt" data-key="incident_form_title">Report Operations Incident</span>
+            </h3>
+            
+            <form id="incident-report-form" onsubmit="event.preventDefault();">
+              <div class="form-group-custom">
+                <label for="incident-title" class="lang-txt" data-key="label_incident_title">Incident Title</label>
+                <input type="text" id="incident-title" class="form-input-text" placeholder="e.g. Broken gate barrier, Medical assistance needed" required>
+              </div>
+
+              <div class="form-group-custom">
+                <label for="incident-location" class="lang-txt" data-key="label_incident_location">Location / Gate / Section</label>
+                <select id="incident-location" class="form-select-custom">
+                  <option value="Gate A">North Gate (Gate A)</option>
+                  <option value="Gate B">East Gate (Gate B)</option>
+                  <option value="Gate C">South Gate (Gate C)</option>
+                  <option value="Gate D">West Gate (Gate D)</option>
+                  <option value="Gate E">Accessible Entrance (Gate E)</option>
+                  <option value="Concourse Level 1">Concourse Level 1</option>
+                  <option value="Plaza Outside">External Plaza Area</option>
+                </select>
+              </div>
+
+              <div class="form-group-custom">
+                <label for="incident-priority" class="lang-txt" data-key="label_incident_priority">Severity / Priority</label>
+                <select id="incident-priority" class="form-select-custom">
+                  <option value="Low">Low - Operations Observation</option>
+                  <option value="Medium">Medium - Response Required</option>
+                  <option value="High">High - Critical Issue</option>
+                </select>
+              </div>
+
+              <div class="form-group-custom">
+                <label for="incident-desc" class="lang-txt" data-key="label_incident_desc">Details & Observations</label>
+                <textarea id="incident-desc" class="form-textarea-custom" placeholder="Provide full details of the incident..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-form-submit lang-txt" data-key="btn_submit_incident">Submit Incident Report</button>
+            </form>
+          </div>
+
+          <!-- JSON CSV Data Loader -->
+          <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 class="widget-title">
+                <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                <span class="lang-txt" data-key="uploader_title">Upload Operations Log Data</span>
+              </h3>
+              
+              <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;" class="lang-txt" data-key="uploader_body">
+                Upload CSV or JSON files containing customized sensor scans or updated gate counts. The dashboard widgets, statistics tables, and AI prediction cards will automatically sync to the new state.
+              </p>
+            </div>
+
+            <!-- Drag & Drop container -->
+            <div class="uploader-dropzone" id="drag-drop-zone">
+              <svg class="uploader-icon" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+              <div class="uploader-text lang-txt" data-key="uploader_prompt">Drag & Drop CSV / JSON here</div>
+              <div class="uploader-subtext lang-txt" data-key="uploader_subtext">or click to browse local files</div>
+              <input type="file" id="file-uploader-element" class="hidden-file-input" accept=".csv, .json">
+            </div>
+
+            <!-- Upload Log details -->
+            <div style="background: rgba(255,255,255,0.02); padding: 0.85rem; border-radius: 12px; border: 1px solid var(--glass-border); font-size: 0.8rem; margin-top: 1.5rem;">
+              <span class="lang-txt" data-key="uploader_format_lbl" style="font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Accepted Formats:</span><br>
+              <span style="font-family: monospace;">- JSON: {"gates": [{"id": "Gate A", "crowdPercentage": 75}]}</span><br>
+              <span style="font-family: monospace;">- CSV: gate,crowdPercentage,waitingTime</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Canvas Analytics Section -->
+        <div class="analytics-section-panel">
+          <div class="glass-card">
+            <h3 class="widget-title">
+              <svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+              <span class="lang-txt" data-key="analytics_section_title">Operations Statistical Chart Analysis</span>
+            </h3>
+            
+            <div class="chart-grid-layout">
+              <!-- Crowd Density chart -->
+              <div class="chart-card-wrapper">
+                <div style="font-weight: 700; font-family: var(--font-display); font-size: 0.95rem;" class="lang-txt" data-key="chart_crowd_title">Current Gate Load vs Capacity</div>
+                <canvas id="chart-crowd-density" class="chart-canvas-element" width="400" height="220"></canvas>
+              </div>
+
+              <!-- Risk timeline chart -->
+              <div class="chart-card-wrapper">
+                <div style="font-weight: 700; font-family: var(--font-display); font-size: 0.95rem;" class="lang-txt" data-key="chart_risk_title">Risk Level Fluctuations (Last 5 scans)</div>
+                <canvas id="chart-risk-trend" class="chart-canvas-element" width="400" height="220"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. SETTINGS & ABOUT VIEWS
+           ==================================================================== -->
+      <section id="settings-view" class="dashboard-section">
+        <h2 class="widget-title" style="font-size: 1.5rem; margin-bottom: 2rem;">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          <span class="lang-txt" data-key="settings_view_title">System Settings & Project Information</span>
+        </h2>
+
+        <div class="settings-layout-grid">
+          <!-- Configuration panel -->
+          <div class="glass-card">
+            <h3 class="widget-title">
+              <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+              <span class="lang-txt" data-key="settings_form_title">Volunteer Profile & Configuration</span>
+            </h3>
+            
+            <form id="settings-form" onsubmit="event.preventDefault();">
+              <div class="form-group-custom">
+                <label for="settings-name" class="lang-txt" data-key="label_vol_name">Volunteer User Name</label>
+                <input type="text" id="settings-name" class="form-input-text" value="John Doe" required>
+              </div>
+
+              <div class="form-group-custom">
+                <label for="settings-role" class="lang-txt" data-key="label_vol_role">Operational Duty Role</label>
+                <input type="text" id="settings-role" class="form-input-text" value="Operations Lead" required>
+              </div>
+
+              <!-- Photo upload element inside settings -->
+              <div class="form-group-custom">
+                <label style="font-family: var(--font-display); font-weight:600; font-size:0.85rem; color:var(--text-secondary);">Volunteer Identity Photo</label>
+                <input type="file" id="settings-photo-file" class="form-input-text" accept="image/*" style="padding: 0.5rem;">
+              </div>
+
+              <div class="form-group-custom">
+                <label for="settings-lang" class="lang-txt" data-key="label_system_lang">Operational Language</label>
+                <select id="settings-lang" class="form-select-custom">
+                  <option value="en">English (EN)</option>
+                  <option value="es">Español (ES)</option>
+                  <option value="hi">हिन्दी (HI)</option>
+                  <option value="fr">Français (FR)</option>
+                  <option value="pt">Português (PT)</option>
+                  <option value="ar">العربية (AR)</option>
+                </select>
+              </div>
+
+              <div class="form-group-custom">
+                <label for="settings-theme" class="lang-txt" data-key="label_system_theme">Interface Color Theme</label>
+                <select id="settings-theme" class="form-select-custom">
+                  <option value="light">☀️ Bright Mint Theme (Default)</option>
+                  <option value="red-light">💗 Light Crimson Theme</option>
+                  <option value="blue-light">🐳 Light Royal Blue Theme</option>
+                  <option value="green-light">🌱 Light Pitch Green Theme</option>
+                  <option value="queer-light">🌈 Light Queer Pride Theme</option>
+                  <option value="dark">🎨 Dark Glass Theme</option>
+                </select>
+              </div>
+
+              <!-- API Configuration Panel -->
+              <h3 class="widget-title" style="margin-top: 1.5rem; font-size: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                🔑 API Integrations (Optional)
+              </h3>
+              <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 1rem; line-height: 1.4;">
+                Provide keys to enable Google Maps route finding, Firestore cloud database sync, and Gemini AI chatbot replies. If blank, default local simulation is active.
+              </p>
+              
+              <div class="form-group-custom">
+                <label for="api-gemini-key">Gemini Developer API Key</label>
+                <input type="password" id="api-gemini-key" class="form-input-text" placeholder="Enter Gemini AI API Key...">
+              </div>
+
+              <div class="form-group-custom">
+                <label for="api-maps-key">Google Maps API Key</label>
+                <input type="password" id="api-maps-key" class="form-input-text" placeholder="Enter Google Maps API Key...">
+              </div>
+
+              <div class="form-group-custom">
+                <label for="api-firebase-config">Firebase Configuration (JSON String)</label>
+                <textarea id="api-firebase-config" class="form-textarea-custom" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "databaseURL": "...", "storageBucket": "..."}' style="min-height: 60px; font-family: monospace; font-size: 0.8rem;"></textarea>
+              </div>
+
+              <div class="form-group-custom" style="flex-direction: row; align-items: center; gap: 0.75rem; margin-top: 0.5rem;">
+                <input type="checkbox" id="settings-notif" style="width: 20px; height: 20px; accent-color: var(--accent-cyan);" checked>
+                <label for="settings-notif" class="lang-txt" data-key="label_system_alerts">Enable Live Emergency Toast Alerts</label>
+              </div>
+
+              <button type="submit" class="btn-form-submit lang-txt" data-key="btn_save_settings" style="margin-top: 1rem;">Save Settings</button>
+            </form>
+          </div>
+
+          <!-- Professional About Info -->
+          <div class="glass-card">
+            <h3 class="widget-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span class="lang-txt" data-key="about_title">About Volunteer Copilot AI</span>
+            </h3>
+            
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;" class="lang-txt" data-key="about_body_1">
+              <strong>Volunteer Copilot AI</strong> is a next-generation operational platform engineered for smart stadiums hosting the <strong>FIFA World Cup 2026</strong>. It provides localized support, sensor telemetry integrations, and data processing models directly to stadium ground officers.
+            </p>
+
+            <div class="about-features-list">
+              <div class="about-feature-item">
+                <span class="about-feature-bullet">✔</span>
+                <span class="about-feature-text"><strong>Smart Gate Tracking:</strong> Monitors Gates A-E capacities and wait queues in real-time.</span>
+              </div>
+              <div class="about-feature-item">
+                <span class="about-feature-bullet">✔</span>
+                <span class="about-feature-text"><strong>Predictive Congestion Models:</strong> Simulates crowd flow densities and alerts officers of potential blockages.</span>
+              </div>
+              <div class="about-feature-item">
+                <span class="about-feature-bullet">✔</span>
+                <span class="about-feature-text"><strong>NLP Reasoning Assistant:</strong> Interactive terminal providing step-by-step solutions to crowd scenarios.</span>
+              </div>
+              <div class="about-feature-item">
+                <span class="about-feature-bullet">✔</span>
+                <span class="about-feature-text"><strong>Emergency Router & Access Guide:</strong> Dedicated maps and routes tailored to wheelchair, senior, or disabled spectators.</span>
+              </div>
+              <div class="about-feature-item">
+                <span class="about-feature-bullet">✔</span>
+                <span class="about-feature-text"><strong>Offline Operations Capable:</strong> Standard HTML5 canvas structures ensure maximum reliability under complete internet blackouts.</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; text-align: center; font-size: 0.75rem; color: var(--text-secondary); border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+              FIFA World Cup 2026 Operations | System Version: 1.0.4
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- POPUP OVERLAY FOR VOLUNTEER QR ID CARD -->
+  <div class="popup-overlay-mask" id="qr-popup-mask">
+    <div class="qr-badge-card">
+      <button class="qr-close-icon" id="qr-close-btn">&times;</button>
+      <div class="qr-badge-badge">FIFA VOLUNTEER IDENTITY</div>
+      
+      <!-- Generated QR canvas -->
+      <div class="qr-canvas-holder">
+        <canvas id="qr-code-canvas" class="qr-canvas-element" width="160" height="160"></canvas>
+      </div>
+
+      <div style="line-height: 1.4;">
+        <h4 style="font-family: var(--font-display); font-size:1.15rem; font-weight:700;" id="qr-card-name">John Doe</h4>
+        <div style="font-size:0.8rem; color:var(--text-secondary);" id="qr-card-role">Operations Lead</div>
+        <div style="font-size:0.7rem; font-family:monospace; color:var(--accent-cyan); margin-top:0.5rem;" id="qr-card-uid">UID: FIFA2026-VOL-0184</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST ALERTS CONTAINER -->
+  <div class="toast-container-wrapper" id="toast-wrapper">
+    <!-- Dynamic Toast Cards -->
+  </div>
+
+  <!-- SCRIPT ENGINE -->
+  <script src="script.js"></script>
+</body>
+</html>

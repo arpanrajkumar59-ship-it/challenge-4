@@ -1,0 +1,130 @@
+{
+  "stadium": {
+    "name": "MetLife Stadium",
+    "location": "East Rutherford, NJ, USA",
+    "address": "1 MetLife Stadium Dr, East Rutherford, NJ 07073",
+    "match": "USA vs England (Group Stage - Match 14)",
+    "score": "2 - 1",
+    "minute": 64,
+    "matchStart": "18:00 UTC",
+    "capacity": 82500,
+    "currentVisitors": 72412,
+    "onlineVolunteers": 184,
+    "aiStatus": "Optimal",
+    "emergencyState": "Normal",
+    "lastUpdated": "2026-07-17T17:21:16Z",
+    "weather": {
+      "temperature": 28,
+      "condition": "Sunny",
+      "humidity": 62,
+      "wind": "12 km/h"
+    }
+  },
+  "schedule": [
+    { "matchId": "M14", "teams": "USA vs ENG", "date": "July 17, 2026", "time": "18:00", "group": "Group A", "status": "LIVE" },
+    { "matchId": "M22", "teams": "ESP vs GER", "date": "July 21, 2026", "time": "20:00", "group": "Group C", "status": "Upcoming" },
+    { "matchId": "M35", "teams": "FRA vs ARG", "date": "July 25, 2026", "time": "17:00", "group": "Group F", "status": "Upcoming" },
+    { "matchId": "M48", "teams": "BRA vs POR", "date": "July 29, 2026", "time": "21:00", "group": "Group H", "status": "Upcoming" }
+  ],
+  "gates": [
+    {
+      "id": "Gate A",
+      "name": "North Gate (Gate A)",
+      "crowdPercentage": 78,
+      "waitingTime": 18,
+      "riskLevel": "Medium",
+      "flowRate": 115,
+      "capacity": 15000,
+      "status": "Active",
+      "riskTrend": [65, 70, 72, 75, 78],
+      "aiRecommendation": "Crowd flow is steady but approaching capacity threshold. Monitor queue growth and prepare to divert families to Gate E.",
+      "aiReasoning": "Current flow rate (115/min) is high relative to processing lanes. Gate E is at 52% and has shorter queue lines."
+    },
+    {
+      "id": "Gate B",
+      "name": "East Gate (Gate B)",
+      "crowdPercentage": 92,
+      "waitingTime": 34,
+      "riskLevel": "High",
+      "flowRate": 85,
+      "capacity": 18000,
+      "status": "Critical",
+      "riskTrend": [75, 82, 88, 90, 92],
+      "aiRecommendation": "Congestion critical. Pause ticket scans for general admissions and redirect incoming spectators to Gate D immediately.",
+      "aiReasoning": "Wait time exceeds safety limit of 25 minutes. Gate D has lower density (48%) and open access routes."
+    },
+    {
+      "id": "Gate C",
+      "name": "South Gate (Gate C)",
+      "crowdPercentage": 45,
+      "waitingTime": 6,
+      "riskLevel": "Low",
+      "flowRate": 160,
+      "capacity": 20000,
+      "status": "Active",
+      "riskTrend": [55, 50, 48, 46, 45],
+      "aiRecommendation": "Flow is highly efficient. Suitable destination for redirected crowd from Gate B.",
+      "aiReasoning": "Lowest current density at 45% and highest throughput rate of 160 visitors/min."
+    },
+    {
+      "id": "Gate D",
+      "name": "West Gate (Gate D)",
+      "crowdPercentage": 48,
+      "waitingTime": 8,
+      "riskLevel": "Low",
+      "flowRate": 145,
+      "capacity": 15000,
+      "status": "Active",
+      "riskTrend": [40, 42, 45, 46, 48],
+      "aiRecommendation": "Underutilized entrance. Ready to absorb additional crowd.",
+      "aiReasoning": "Crowd density is 48%, with processing queues under 10 minutes."
+    },
+    {
+      "id": "Gate E",
+      "name": "VIP & Accessible Gate (Gate E)",
+      "crowdPercentage": 60,
+      "waitingTime": 14,
+      "riskLevel": "Medium",
+      "flowRate": 90,
+      "capacity": 14500,
+      "status": "Active",
+      "riskTrend": [50, 52, 55, 58, 60],
+      "aiRecommendation": "Moderate queues. Reserve capacity for disabled visitors and corporate packages.",
+      "aiReasoning": "Accessible gate routing requires dedicated lanes; secondary lanes can support Gate A offload if needed."
+    }
+  ],
+  "accessibility": {
+    "elevators": [
+      { "id": "EL-1", "name": "Elevator North 1", "location": "Section 104, near Gate A", "status": "Operational" },
+      { "id": "EL-2", "name": "Elevator South 2", "location": "Section 124, near Gate C", "status": "Operational" },
+      { "id": "EL-3", "name": "Elevator East 1", "location": "Section 144, near Gate B", "status": "Operational" },
+      { "id": "EL-4", "name": "Elevator West 2", "location": "Section 184, near Gate D", "status": "Maintenance" }
+    ],
+    "washrooms": [
+      { "id": "WR-1", "name": "Accessible Restroom A", "location": "Section 109, Gate A Concourse", "type": "All-Gender/Accessible" },
+      { "id": "WR-2", "name": "Accessible Restroom B", "location": "Section 128, Gate C Concourse", "type": "Accessible Only" },
+      { "id": "WR-3", "name": "Accessible Restroom C", "location": "Section 148, Gate B Concourse", "type": "All-Gender/Accessible" },
+      { "id": "WR-4", "name": "Accessible Restroom D", "location": "Section 188, Gate D Concourse", "type": "Accessible Only" }
+    ],
+    "medicalRooms": [
+      { "id": "MED-1", "name": "Main First Aid", "location": "Plaza Concourse, near Section 112", "phone": "+1-201-555-0199" },
+      { "id": "MED-2", "name": "Secondary Aid Station", "location": "Upper Concourse, near Section 301", "phone": "+1-201-555-0200" }
+    ],
+    "routes": {
+      "wheelchair": "Gate C -> South Elevator EL-2 -> Level 1 Concourses -> Wheelchair Seating Deck 144",
+      "senior": "Gate E -> VIP elevator -> Lower Tier Seating Area",
+      "blind": "Gate A -> Audio Guide Assist Kiosk -> Tactile Pathing -> Section 102",
+      "families": "Gate D -> Family Express Lane -> Lower Concourse Restrooms -> Section 130"
+    }
+  },
+  "emergency": {
+    "nearestMedicalCenter": "MetLife Stadium North Trauma Station (Adjacent to Section 112)",
+    "evacuationRoute": "Proceed calmly out of Gate C or Gate D to Lot B and Lot D assembly fields.",
+    "evacuationStatus": "Active - Ready to trigger",
+    "contactNumbers": {
+      "stadiumSecurity": "+1-201-555-9111",
+      "paramedicHQ": "+1-201-555-9222",
+      "policeDispatch": "+1-201-555-9333"
+    }
+  }
+}
