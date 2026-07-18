@@ -9,7 +9,7 @@ This application is built with pure web technologies and runs fully offline by s
 ## 🚀 How to Run
 
 1. **Download/Extract** the project folder containing the files.
-2. **Double-click** on the [index.html](file:///f:/VIRTUAL_PROMPTWAR/CHALLENGE%204/index.html) file (or right-click and choose "Open With" your web browser of choice e.g., Google Chrome, Microsoft Edge, Mozilla Firefox, or Apple Safari).
+2. **Double-click** on the [index.html](index.html) file (or right-click and choose "Open With" your web browser of choice e.g., Google Chrome, Microsoft Edge, Mozilla Firefox, or Apple Safari).
 3. **No server, Node.js, npm, or external CDN dependencies** are required. It operates fully client-side and offline.
 
 ---
